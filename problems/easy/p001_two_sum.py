@@ -29,4 +29,13 @@ def two_sum(nums: list[int], target: int) -> list[int]:
         list[int]: Indices of the two numbers
     """
     # TODO: implement
-    pass
+    # pass
+
+    result = []
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                result.append(i)
+                result.append(j)
+                return result
+    
