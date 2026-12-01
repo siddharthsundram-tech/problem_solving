@@ -26,3 +26,11 @@ def trapping_rain_water(height: list[int]) -> int:
     """
     # TODO: implement
     pass
+    
+    total_water = 0
+    for i in range(len(height)):
+        left_max = max(height[:i+1])
+        right_max = max(height[i:])
+        water_level = min(left_max, right_max)
+        total_water += max(0, water_level - height[i])
+    return total_water
