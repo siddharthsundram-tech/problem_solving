@@ -25,4 +25,14 @@ def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
         list[list[int]]: Merged intervals
     """
     # TODO: implement
-    pass
+    
+    intervals.sort()
+    m = []
+    for i in intervals: 
+        if not m or m[-1][1] < i[0]:
+            m.append(i)
+        else:
+            m[-1][1] = max(m[-1][1], i[1])
+    return m
+    
+
